@@ -2,7 +2,9 @@
 
 # ShardingSphere-Proxy container image
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running ShardingSphere-Proxy in production? Email an engineer](https://img.shields.io/badge/Running_ShardingSphere--Proxy_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=ShardingSphere-Proxy%20image%3A%20&body=What%20we%20run%20ShardingSphere-Proxy%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this image?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=ShardingSphere-Proxy%20image%3A%20)**
 
 Multi-arch (`amd64`, `arm64`), signed container images for [Apache ShardingSphere-Proxy](https://github.com/apache/shardingsphere), the database proxy that adds sharding, read/write splitting, encryption and masking in front of MySQL and PostgreSQL. Applications connect to it like to a normal MySQL or PostgreSQL server. **The MySQL JDBC driver is included**, so MySQL and MariaDB backends work without building your own image. Made for Kubernetes and Docker Compose.
 
@@ -164,6 +166,8 @@ Running it yourself:
 
 The container works with `runAsNonRoot: true`, `readOnlyRootFilesystem: true` and all capabilities dropped. With a read-only root filesystem, mount writable volumes at `/tmp` and, for XA transactions (Atomikos writes its transaction log there), at `/opt/shardingsphere-proxy/logs`.
 
+> **Not sure about your values or manifests?** [Tell us about your setup](mailto:contact@upstreamyard.com?subject=ShardingSphere-Proxy%20on%20Kubernetes%3A%20) and we'll share what we found while testing.
+
 ## Verifying images
 
 Images are signed keylessly with [cosign](https://github.com/sigstore/cosign) and include an SBOM and SLSA provenance:
@@ -202,5 +206,19 @@ docker buildx imagetools inspect upstreamyard/shardingsphere-proxy:5.5 --format 
 On request, we provide the source code of the GPL-licensed components in an image, in the exact versions it contains, for three years after we published that image. [Open an issue](https://github.com/upstreamyard/shardingsphere-proxy/issues) to ask for it.
 
 ## Support
+
+### Talk to the people who build this image
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=ShardingSphere-Proxy%20image%3A%20&body=What%20we%20run%20ShardingSphere-Proxy%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this image read and answer it.
+
+You can write to us about:
+
+- **setup:** configuration, connecting ShardingSphere-Proxy to your other services, Kubernetes manifests;
+- **problems:** a failing upgrade, a container that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the image.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
 
 Issues with the image: [open an issue here](https://github.com/upstreamyard/shardingsphere-proxy/issues). Questions about using ShardingSphere: [ShardingSphere's GitHub discussions](https://github.com/apache/shardingsphere/discussions).
